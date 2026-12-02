@@ -538,8 +538,6 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const outputsChecked = Array.from(planningForm.querySelectorAll('input[name="outputs_wanted"]:checked')).map(cb => cb.value);
             const outputs = outputsChecked.length > 0 ? outputsChecked.join(', ') : 'None selected';
-            
-            const budget = planningForm.querySelector('input[name="budget_range"]:checked')?.value || 'N/A';
 
             let payload = `Hello Brown Lights Media! Here are my Wedding Client Details:\n\n` +
                 `*Client Name:* ${clientName}\n` +
@@ -551,7 +549,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 `*Extra Photographer (>1000 guests):* ${extraPhotographer}\n` +
                 `*Services Desired:* ${services}\n` +
                 `*Outputs Wanted:* ${outputs}\n` +
-                `*Approximate Budget:* ${budget}\n\n` +
                 `Thank you for sharing your details! We will get back to you shortly.`;
 
             const encoded = encodeURIComponent(payload);

@@ -2760,6 +2760,83 @@ h3, h4, h5, .section-tag-gold, .section-subtitle, .cta-label, .badge-tag, .badge
     margin-bottom: 0;
 }
 
+/* Dynamic Multi-Day Schedule Builder */
+.days-schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 0.9rem;
+}
+
+.day-entry-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.day-label-badge {
+    flex-shrink: 0;
+    min-width: 72px;
+    padding: 0.75rem 0.9rem;
+    background-color: #FAF8F5;
+    border: 1.5px solid #e5e5e5;
+    border-radius: 4px;
+    font-family: var(--font-nav, 'Google Sans Flex', sans-serif) !important;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #111111;
+    text-align: center;
+}
+
+.day-entry-row .planning-input {
+    flex: 1;
+}
+
+.btn-remove-day {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e0e0e0;
+    background: #ffffff;
+    color: #888888;
+    border-radius: 4px;
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-remove-day:hover {
+    border-color: #d9534f;
+    color: #d9534f;
+    background: #fff5f5;
+}
+
+.btn-add-day {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    background-color: #FAF8F5;
+    color: #111111;
+    border: 1.5px dashed var(--accent-gold, #c5a059);
+    border-radius: 4px;
+    font-family: var(--font-nav, 'Google Sans Flex', sans-serif) !important;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-add-day:hover {
+    background-color: var(--accent-gold, #c5a059);
+    color: #ffffff;
+    border-style: solid;
+}
+
 .btn-planning-submit {
     display: inline-flex;
     align-items: center;

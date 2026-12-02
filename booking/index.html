@@ -134,7 +134,7 @@
                     <li><a href="/#about" class="nav-link">About</a></li>
                     <li><a href="/#films" class="nav-link">Films</a></li>
                     <li><a href="/gallery" class="nav-link">Gallery</a></li>
-                    <li><a href="/littlebrown" class="nav-link">LITTLEBROWN</a></li>
+                    <li><a href="/littlebrown" class="nav-link">Little Browns</a></li>
                     <li><a href="/#contact" class="nav-link">Contact</a></li>
                 </ul>
             </nav>
@@ -182,10 +182,25 @@
                         <input type="tel" id="plan-whatsapp" name="whatsapp_number" class="planning-input" placeholder="e.g. +91 62384 84158" required autocomplete="tel">
                     </div>
 
-                    <!-- 3. Wedding / Event Date -->
+                    <!-- 3. Wedding / Event Start Date -->
                     <div class="planning-field-group">
                         <label for="plan-wedding-date" class="form-question-label">Celebration / Wedding Date *</label>
                         <input type="date" id="plan-wedding-date" name="wedding_date" class="planning-input" required>
+                    </div>
+
+                    <!-- 4. Number of Days & Event Schedule (Day 1, Day 2, Day 3...) -->
+                    <div class="planning-field-group">
+                        <label class="form-question-label">Celebration Days &amp; Events (Type what each day is) *</label>
+                        <div id="days-schedule-list" class="days-schedule-list">
+                            <div class="day-entry-row">
+                                <span class="day-label-badge">Day 1</span>
+                                <input type="text" name="event_day[]" class="planning-input day-event-input" placeholder="e.g. Haldi &amp; Mehendi Eve, Kozhikode" required>
+                            </div>
+                        </div>
+                        <button type="button" id="add-day-btn" class="btn-add-day">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Add Day</span>
+                        </button>
                     </div>
 
                     <!-- 4. Wedding Coverage -->
@@ -301,37 +316,6 @@
                         </div>
                     </div>
 
-                    <!-- 10. Approximate Budget -->
-                    <div class="planning-field-group">
-                        <label class="form-question-label">What is your approximate budget for photography &amp; films?</label>
-                        <div class="planning-radio-group">
-                            <label class="radio-option-card">
-                                <input type="radio" name="budget_range" value="Below ₹50,000">
-                                <span>Below ₹50,000</span>
-                            </label>
-                            <label class="radio-option-card">
-                                <input type="radio" name="budget_range" value="₹50,000 – ₹1,00,000">
-                                <span>₹50,000 – ₹1,00,000</span>
-                            </label>
-                            <label class="radio-option-card">
-                                <input type="radio" name="budget_range" value="₹1,00,000 – ₹1,50,000" checked>
-                                <span>₹1,00,000 – ₹1,50,000</span>
-                            </label>
-                            <label class="radio-option-card">
-                                <input type="radio" name="budget_range" value="₹1,50,000 – ₹2,00,000">
-                                <span>₹1,50,000 – ₹2,00,000</span>
-                            </label>
-                            <label class="radio-option-card">
-                                <input type="radio" name="budget_range" value="₹2,00,000+">
-                                <span>₹2,00,000+</span>
-                            </label>
-                            <label class="radio-option-card">
-                                <input type="radio" name="budget_range" value="Not decided yet">
-                                <span>Not decided yet</span>
-                            </label>
-                        </div>
-                    </div>
-
                     <!-- 11. Notes & Vision -->
                     <div class="planning-field-group">
                         <label for="plan-notes" class="form-question-label">Any Special Requests, Notes, or Questions?</label>
@@ -374,6 +358,38 @@
                 });
             }
 
+            // Dynamic Add/Remove Day Schedule Handler
+            const daysList = document.getElementById('days-schedule-list');
+            const addDayBtn = document.getElementById('add-day-btn');
+
+            function refreshDayLabels() {
+                if (!daysList) return;
+                const rows = daysList.querySelectorAll('.day-entry-row');
+                rows.forEach((row, index) => {
+                    const badge = row.querySelector('.day-label-badge');
+                    if (badge) badge.textContent = `Day ${index + 1}`;
+                });
+            }
+
+            if (addDayBtn && daysList) {
+                addDayBtn.addEventListener('click', function() {
+                    const nextNum = daysList.querySelectorAll('.day-entry-row').length + 1;
+                    const row = document.createElement('div');
+                    row.className = 'day-entry-row';
+                    row.innerHTML = `
+                        <span class="day-label-badge">Day ${nextNum}</span>
+                        <input type="text" name="event_day[]" class="planning-input day-event-input" placeholder="e.g. Wedding Ceremony / Reception" required>
+                        <button type="button" class="btn-remove-day" aria-label="Remove Day" title="Remove Day">&times;</button>
+                    `;
+                    row.querySelector('.btn-remove-day').addEventListener('click', function() {
+                        row.remove();
+                        refreshDayLabels();
+                    });
+                    daysList.appendChild(row);
+                    row.querySelector('input').focus();
+                });
+            }
+
             // Fast WhatsApp Form Handler
             const form = document.getElementById('dedicated-planning-form');
             if (form) {
@@ -383,6 +399,10 @@
                     const clientName = document.getElementById('plan-client-name')?.value.trim() || 'N/A';
                     const whatsapp = document.getElementById('plan-whatsapp')?.value.trim() || 'N/A';
                     const weddingDate = document.getElementById('plan-wedding-date')?.value || 'N/A';
+                    const dayInputs = Array.from(form.querySelectorAll('.day-event-input'));
+                    const daysText = dayInputs
+                        .map((input, idx) => `Day ${idx + 1}: ${input.value.trim() || 'Not specified'}`)
+                        .join('\n');
                     const coverage = form.querySelector('input[name="wedding_coverage"]:checked')?.value || 'N/A';
                     const venue = document.getElementById('plan-venue')?.value.trim() || 'Not specified';
                     const guestCount = form.querySelector('input[name="guest_count"]:checked')?.value || 'N/A';
@@ -392,20 +412,20 @@
                     const outputsChecked = Array.from(form.querySelectorAll('input[name="outputs_wanted"]:checked')).map(cb => cb.value);
                     const outputs = outputsChecked.length > 0 ? outputsChecked.join(', ') : 'None specified';
                     
-                    const budget = form.querySelector('input[name="budget_range"]:checked')?.value || 'N/A';
                     const customNotes = document.getElementById('plan-notes')?.value.trim() || 'None';
 
                     let message = `Hello Brown Lights Media! Here are our celebration booking details:\n\n` +
                         `*Client / Couple:* ${clientName}\n` +
                         `*WhatsApp:* ${whatsapp}\n` +
                         `*Celebration Date:* ${weddingDate}\n` +
+                        `*Total Days:* ${dayInputs.length}\n` +
+                        `${daysText}\n` +
                         `*Coverage:* ${coverage}\n` +
                         `*Programme Venue:* ${venue}\n` +
                         `*Expected Guests:* ${guestCount}\n` +
                         `*Extra Lead Photographer:* ${extraPhotographer}\n` +
                         `*Services Desired:* ${services}\n` +
-                        `*Outputs Wanted:* ${outputs}\n` +
-                        `*Approx. Budget:* ${budget}\n\n` +
+                        `*Outputs Wanted:* ${outputs}\n\n` +
                         `*Special Requests / Notes:*\n${customNotes}\n\n` +
                         `Looking forward to hearing from your team!`;
 

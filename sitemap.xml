@@ -64,4 +64,18 @@
         </image:image>
     </url>
 
+
+    <!-- Little Browns Studio Booking Page -->
+    <url>
+        <loc>https://brownlights.in/littlebrown-booking</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+        <image:image>
+            <image:loc>https://brownlights.in/assets/images/little-ones/1.jpg</image:loc>
+            <image:title>Little Browns Studio Booking</image:title>
+            <image:caption>Reserve your baby milestone, 1st birthday, or kids portrait session at Little Browns Studio Kozhikode</image:caption>
+        </image:image>
+    </url>
+
 </urlset>
